@@ -93,6 +93,11 @@ jobs:
           done < <(find generated src test -name '*.php' -print0)
           exit $status
 
+      # Unit tests that need no mock server. test/SdkTest.php calls the real
+      # API, so the files are listed explicitly instead of running test/.
+      - name: Unit tests
+        run: vendor/bin/phpunit --bootstrap vendor/autoload.php test/GuzzleMiddlewareTest.php
+
       # Static mode: responses come from the spec's examples, which is how the
       # spec makes oneOf responses resolvable. Dynamic mode would ignore them.
       - name: Start Prism mocks

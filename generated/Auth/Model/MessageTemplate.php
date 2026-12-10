@@ -25,6 +25,15 @@ class MessageTemplate extends \ArrayObject
      */
     protected $message;
     /**
+    * HTML message
+    Only available for the user invitation email (invite_tenant_user).
+    If set, the email is sent with both the message and the HTML message. The message is also required when the HTML message is set.
+    
+    *
+    * @var string|null
+    */
+    protected $htmlMessage;
+    /**
      * Title
      *
      * @return string|null
@@ -66,6 +75,34 @@ class MessageTemplate extends \ArrayObject
     {
         $this->initialized['message'] = true;
         $this->message = $message;
+        return $this;
+    }
+    /**
+    * HTML message
+    Only available for the user invitation email (invite_tenant_user).
+    If set, the email is sent with both the message and the HTML message. The message is also required when the HTML message is set.
+    
+    *
+    * @return string|null
+    */
+    public function getHtmlMessage() : ?string
+    {
+        return $this->htmlMessage;
+    }
+    /**
+    * HTML message
+    Only available for the user invitation email (invite_tenant_user).
+    If set, the email is sent with both the message and the HTML message. The message is also required when the HTML message is set.
+    
+    *
+    * @param string|null $htmlMessage
+    *
+    * @return self
+    */
+    public function setHtmlMessage(?string $htmlMessage) : self
+    {
+        $this->initialized['htmlMessage'] = true;
+        $this->htmlMessage = $htmlMessage;
         return $this;
     }
 }

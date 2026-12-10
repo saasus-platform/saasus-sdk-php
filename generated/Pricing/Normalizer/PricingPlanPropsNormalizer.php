@@ -68,24 +68,35 @@ if (!class_exists(Kernel::class) or (Kernel::MAJOR_VERSION >= 7 or Kernel::MAJOR
             elseif (\array_key_exists('used', $data) && $data['used'] === null) {
                 $object->setUsed(null);
             }
-            if (\array_key_exists('pricing_menus', $data) && $data['pricing_menus'] !== null) {
+            if (\array_key_exists('metering_unit_limits', $data) && $data['metering_unit_limits'] !== null) {
                 $values = [];
-                foreach ($data['pricing_menus'] as $value) {
-                    $values_1 = new \ArrayObject([], \ArrayObject::ARRAY_AS_PROPS);
-                    foreach ($value as $key => $value_1) {
-                        $values_1[$key] = $value_1;
-                    }
-                    $values[] = $values_1;
+                foreach ($data['metering_unit_limits'] as $value) {
+                    $values[] = $this->denormalizer->denormalize($value, \AntiPatternInc\Saasus\Sdk\Pricing\Model\MeteringUnitLimit::class, 'json', $context);
                 }
-                $object->setPricingMenus($values);
+                $object->setMeteringUnitLimits($values);
+                unset($data['metering_unit_limits']);
+            }
+            elseif (\array_key_exists('metering_unit_limits', $data) && $data['metering_unit_limits'] === null) {
+                $object->setMeteringUnitLimits(null);
+            }
+            if (\array_key_exists('pricing_menus', $data) && $data['pricing_menus'] !== null) {
+                $values_1 = [];
+                foreach ($data['pricing_menus'] as $value_1) {
+                    $values_2 = new \ArrayObject([], \ArrayObject::ARRAY_AS_PROPS);
+                    foreach ($value_1 as $key => $value_2) {
+                        $values_2[$key] = $value_2;
+                    }
+                    $values_1[] = $values_2;
+                }
+                $object->setPricingMenus($values_1);
                 unset($data['pricing_menus']);
             }
             elseif (\array_key_exists('pricing_menus', $data) && $data['pricing_menus'] === null) {
                 $object->setPricingMenus(null);
             }
-            foreach ($data as $key_1 => $value_2) {
+            foreach ($data as $key_1 => $value_3) {
                 if (preg_match('/.*/', (string) $key_1)) {
-                    $object[$key_1] = $value_2;
+                    $object[$key_1] = $value_3;
                 }
             }
             return $object;
@@ -98,17 +109,22 @@ if (!class_exists(Kernel::class) or (Kernel::MAJOR_VERSION >= 7 or Kernel::MAJOR
             $data['description'] = $object->getDescription();
             $data['used'] = $object->getUsed();
             $values = [];
-            foreach ($object->getPricingMenus() as $value) {
-                $values_1 = [];
-                foreach ($value as $key => $value_1) {
-                    $values_1[$key] = $value_1;
-                }
-                $values[] = $values_1;
+            foreach ($object->getMeteringUnitLimits() as $value) {
+                $values[] = $this->normalizer->normalize($value, 'json', $context);
             }
-            $data['pricing_menus'] = $values;
-            foreach ($object as $key_1 => $value_2) {
+            $data['metering_unit_limits'] = $values;
+            $values_1 = [];
+            foreach ($object->getPricingMenus() as $value_1) {
+                $values_2 = [];
+                foreach ($value_1 as $key => $value_2) {
+                    $values_2[$key] = $value_2;
+                }
+                $values_1[] = $values_2;
+            }
+            $data['pricing_menus'] = $values_1;
+            foreach ($object as $key_1 => $value_3) {
                 if (preg_match('/.*/', (string) $key_1)) {
-                    $data[$key_1] = $value_2;
+                    $data[$key_1] = $value_3;
                 }
             }
             return $data;
@@ -176,24 +192,35 @@ if (!class_exists(Kernel::class) or (Kernel::MAJOR_VERSION >= 7 or Kernel::MAJOR
             elseif (\array_key_exists('used', $data) && $data['used'] === null) {
                 $object->setUsed(null);
             }
-            if (\array_key_exists('pricing_menus', $data) && $data['pricing_menus'] !== null) {
+            if (\array_key_exists('metering_unit_limits', $data) && $data['metering_unit_limits'] !== null) {
                 $values = [];
-                foreach ($data['pricing_menus'] as $value) {
-                    $values_1 = new \ArrayObject([], \ArrayObject::ARRAY_AS_PROPS);
-                    foreach ($value as $key => $value_1) {
-                        $values_1[$key] = $value_1;
-                    }
-                    $values[] = $values_1;
+                foreach ($data['metering_unit_limits'] as $value) {
+                    $values[] = $this->denormalizer->denormalize($value, \AntiPatternInc\Saasus\Sdk\Pricing\Model\MeteringUnitLimit::class, 'json', $context);
                 }
-                $object->setPricingMenus($values);
+                $object->setMeteringUnitLimits($values);
+                unset($data['metering_unit_limits']);
+            }
+            elseif (\array_key_exists('metering_unit_limits', $data) && $data['metering_unit_limits'] === null) {
+                $object->setMeteringUnitLimits(null);
+            }
+            if (\array_key_exists('pricing_menus', $data) && $data['pricing_menus'] !== null) {
+                $values_1 = [];
+                foreach ($data['pricing_menus'] as $value_1) {
+                    $values_2 = new \ArrayObject([], \ArrayObject::ARRAY_AS_PROPS);
+                    foreach ($value_1 as $key => $value_2) {
+                        $values_2[$key] = $value_2;
+                    }
+                    $values_1[] = $values_2;
+                }
+                $object->setPricingMenus($values_1);
                 unset($data['pricing_menus']);
             }
             elseif (\array_key_exists('pricing_menus', $data) && $data['pricing_menus'] === null) {
                 $object->setPricingMenus(null);
             }
-            foreach ($data as $key_1 => $value_2) {
+            foreach ($data as $key_1 => $value_3) {
                 if (preg_match('/.*/', (string) $key_1)) {
-                    $object[$key_1] = $value_2;
+                    $object[$key_1] = $value_3;
                 }
             }
             return $object;
@@ -209,17 +236,22 @@ if (!class_exists(Kernel::class) or (Kernel::MAJOR_VERSION >= 7 or Kernel::MAJOR
             $data['description'] = $object->getDescription();
             $data['used'] = $object->getUsed();
             $values = [];
-            foreach ($object->getPricingMenus() as $value) {
-                $values_1 = [];
-                foreach ($value as $key => $value_1) {
-                    $values_1[$key] = $value_1;
-                }
-                $values[] = $values_1;
+            foreach ($object->getMeteringUnitLimits() as $value) {
+                $values[] = $this->normalizer->normalize($value, 'json', $context);
             }
-            $data['pricing_menus'] = $values;
-            foreach ($object as $key_1 => $value_2) {
+            $data['metering_unit_limits'] = $values;
+            $values_1 = [];
+            foreach ($object->getPricingMenus() as $value_1) {
+                $values_2 = [];
+                foreach ($value_1 as $key => $value_2) {
+                    $values_2[$key] = $value_2;
+                }
+                $values_1[] = $values_2;
+            }
+            $data['pricing_menus'] = $values_1;
+            foreach ($object as $key_1 => $value_3) {
                 if (preg_match('/.*/', (string) $key_1)) {
-                    $data[$key_1] = $value_2;
+                    $data[$key_1] = $value_3;
                 }
             }
             return $data;

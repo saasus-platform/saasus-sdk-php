@@ -40,6 +40,13 @@ if (!class_exists(Kernel::class) or (Kernel::MAJOR_VERSION >= 7 or Kernel::MAJOR
             if (null === $data || false === \is_array($data)) {
                 return $object;
             }
+            if (\array_key_exists('pkce_settings', $data) && $data['pkce_settings'] !== null) {
+                $object->setPkceSettings($this->denormalizer->denormalize($data['pkce_settings'], \AntiPatternInc\Saasus\Sdk\Auth\Model\PkceSettings::class, 'json', $context));
+                unset($data['pkce_settings']);
+            }
+            elseif (\array_key_exists('pkce_settings', $data) && $data['pkce_settings'] === null) {
+                $object->setPkceSettings(null);
+            }
             if (\array_key_exists('password_policy', $data) && $data['password_policy'] !== null) {
                 $object->setPasswordPolicy($this->denormalizer->denormalize($data['password_policy'], \AntiPatternInc\Saasus\Sdk\Auth\Model\PasswordPolicy::class, 'json', $context));
                 unset($data['password_policy']);
@@ -106,6 +113,7 @@ if (!class_exists(Kernel::class) or (Kernel::MAJOR_VERSION >= 7 or Kernel::MAJOR
         public function normalize(mixed $object, string $format = null, array $context = []) : array|string|int|float|bool|\ArrayObject|null
         {
             $data = [];
+            $data['pkce_settings'] = $this->normalizer->normalize($object->getPkceSettings(), 'json', $context);
             $data['password_policy'] = $this->normalizer->normalize($object->getPasswordPolicy(), 'json', $context);
             $data['device_configuration'] = $this->normalizer->normalize($object->getDeviceConfiguration(), 'json', $context);
             $data['mfa_configuration'] = $this->normalizer->normalize($object->getMfaConfiguration(), 'json', $context);
@@ -155,6 +163,13 @@ if (!class_exists(Kernel::class) or (Kernel::MAJOR_VERSION >= 7 or Kernel::MAJOR
             $object = new \AntiPatternInc\Saasus\Sdk\Auth\Model\SignInSettings();
             if (null === $data || false === \is_array($data)) {
                 return $object;
+            }
+            if (\array_key_exists('pkce_settings', $data) && $data['pkce_settings'] !== null) {
+                $object->setPkceSettings($this->denormalizer->denormalize($data['pkce_settings'], \AntiPatternInc\Saasus\Sdk\Auth\Model\PkceSettings::class, 'json', $context));
+                unset($data['pkce_settings']);
+            }
+            elseif (\array_key_exists('pkce_settings', $data) && $data['pkce_settings'] === null) {
+                $object->setPkceSettings(null);
             }
             if (\array_key_exists('password_policy', $data) && $data['password_policy'] !== null) {
                 $object->setPasswordPolicy($this->denormalizer->denormalize($data['password_policy'], \AntiPatternInc\Saasus\Sdk\Auth\Model\PasswordPolicy::class, 'json', $context));
@@ -225,6 +240,7 @@ if (!class_exists(Kernel::class) or (Kernel::MAJOR_VERSION >= 7 or Kernel::MAJOR
         public function normalize($object, $format = null, array $context = [])
         {
             $data = [];
+            $data['pkce_settings'] = $this->normalizer->normalize($object->getPkceSettings(), 'json', $context);
             $data['password_policy'] = $this->normalizer->normalize($object->getPasswordPolicy(), 'json', $context);
             $data['device_configuration'] = $this->normalizer->normalize($object->getDeviceConfiguration(), 'json', $context);
             $data['mfa_configuration'] = $this->normalizer->normalize($object->getMfaConfiguration(), 'json', $context);

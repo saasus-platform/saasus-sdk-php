@@ -72,9 +72,20 @@ if (!class_exists(Kernel::class) or (Kernel::MAJOR_VERSION >= 7 or Kernel::MAJOR
             elseif (\array_key_exists('menu_ids', $data) && $data['menu_ids'] === null) {
                 $object->setMenuIds(null);
             }
-            foreach ($data as $key => $value_1) {
+            if (\array_key_exists('metering_unit_limits', $data) && $data['metering_unit_limits'] !== null) {
+                $values_1 = [];
+                foreach ($data['metering_unit_limits'] as $value_1) {
+                    $values_1[] = $this->denormalizer->denormalize($value_1, \AntiPatternInc\Saasus\Sdk\Pricing\Model\MeteringUnitLimit::class, 'json', $context);
+                }
+                $object->setMeteringUnitLimits($values_1);
+                unset($data['metering_unit_limits']);
+            }
+            elseif (\array_key_exists('metering_unit_limits', $data) && $data['metering_unit_limits'] === null) {
+                $object->setMeteringUnitLimits(null);
+            }
+            foreach ($data as $key => $value_2) {
                 if (preg_match('/.*/', (string) $key)) {
-                    $object[$key] = $value_1;
+                    $object[$key] = $value_2;
                 }
             }
             return $object;
@@ -90,9 +101,16 @@ if (!class_exists(Kernel::class) or (Kernel::MAJOR_VERSION >= 7 or Kernel::MAJOR
                 $values[] = $value;
             }
             $data['menu_ids'] = $values;
-            foreach ($object as $key => $value_1) {
+            if ($object->isInitialized('meteringUnitLimits') && null !== $object->getMeteringUnitLimits()) {
+                $values_1 = [];
+                foreach ($object->getMeteringUnitLimits() as $value_1) {
+                    $values_1[] = $this->normalizer->normalize($value_1, 'json', $context);
+                }
+                $data['metering_unit_limits'] = $values_1;
+            }
+            foreach ($object as $key => $value_2) {
                 if (preg_match('/.*/', (string) $key)) {
-                    $data[$key] = $value_1;
+                    $data[$key] = $value_2;
                 }
             }
             return $data;
@@ -164,9 +182,20 @@ if (!class_exists(Kernel::class) or (Kernel::MAJOR_VERSION >= 7 or Kernel::MAJOR
             elseif (\array_key_exists('menu_ids', $data) && $data['menu_ids'] === null) {
                 $object->setMenuIds(null);
             }
-            foreach ($data as $key => $value_1) {
+            if (\array_key_exists('metering_unit_limits', $data) && $data['metering_unit_limits'] !== null) {
+                $values_1 = [];
+                foreach ($data['metering_unit_limits'] as $value_1) {
+                    $values_1[] = $this->denormalizer->denormalize($value_1, \AntiPatternInc\Saasus\Sdk\Pricing\Model\MeteringUnitLimit::class, 'json', $context);
+                }
+                $object->setMeteringUnitLimits($values_1);
+                unset($data['metering_unit_limits']);
+            }
+            elseif (\array_key_exists('metering_unit_limits', $data) && $data['metering_unit_limits'] === null) {
+                $object->setMeteringUnitLimits(null);
+            }
+            foreach ($data as $key => $value_2) {
                 if (preg_match('/.*/', (string) $key)) {
-                    $object[$key] = $value_1;
+                    $object[$key] = $value_2;
                 }
             }
             return $object;
@@ -185,9 +214,16 @@ if (!class_exists(Kernel::class) or (Kernel::MAJOR_VERSION >= 7 or Kernel::MAJOR
                 $values[] = $value;
             }
             $data['menu_ids'] = $values;
-            foreach ($object as $key => $value_1) {
+            if ($object->isInitialized('meteringUnitLimits') && null !== $object->getMeteringUnitLimits()) {
+                $values_1 = [];
+                foreach ($object->getMeteringUnitLimits() as $value_1) {
+                    $values_1[] = $this->normalizer->normalize($value_1, 'json', $context);
+                }
+                $data['metering_unit_limits'] = $values_1;
+            }
+            foreach ($object as $key => $value_2) {
                 if (preg_match('/.*/', (string) $key)) {
-                    $data[$key] = $value_1;
+                    $data[$key] = $value_2;
                 }
             }
             return $data;

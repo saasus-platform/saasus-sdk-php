@@ -26,6 +26,8 @@ class PricingUsageUnitForSave extends \ArrayObject
     /**
      * Upper limit
      *
+     * @deprecated
+     *
      * @var int|null
      */
     protected $upperCount;
@@ -109,6 +111,8 @@ class PricingUsageUnitForSave extends \ArrayObject
     /**
      * Upper limit
      *
+     * @deprecated
+     *
      * @return int|null
      */
     public function getUpperCount() : ?int
@@ -119,6 +123,8 @@ class PricingUsageUnitForSave extends \ArrayObject
      * Upper limit
      *
      * @param int|null $upperCount
+     *
+     * @deprecated
      *
      * @return self
      */

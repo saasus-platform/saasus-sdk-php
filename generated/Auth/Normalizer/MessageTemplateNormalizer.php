@@ -54,6 +54,13 @@ if (!class_exists(Kernel::class) or (Kernel::MAJOR_VERSION >= 7 or Kernel::MAJOR
             elseif (\array_key_exists('message', $data) && $data['message'] === null) {
                 $object->setMessage(null);
             }
+            if (\array_key_exists('html_message', $data) && $data['html_message'] !== null) {
+                $object->setHtmlMessage($data['html_message']);
+                unset($data['html_message']);
+            }
+            elseif (\array_key_exists('html_message', $data) && $data['html_message'] === null) {
+                $object->setHtmlMessage(null);
+            }
             foreach ($data as $key => $value) {
                 if (preg_match('/.*/', (string) $key)) {
                     $object[$key] = $value;
@@ -66,6 +73,9 @@ if (!class_exists(Kernel::class) or (Kernel::MAJOR_VERSION >= 7 or Kernel::MAJOR
             $data = [];
             $data['subject'] = $object->getSubject();
             $data['message'] = $object->getMessage();
+            if ($object->isInitialized('htmlMessage') && null !== $object->getHtmlMessage()) {
+                $data['html_message'] = $object->getHtmlMessage();
+            }
             foreach ($object as $key => $value) {
                 if (preg_match('/.*/', (string) $key)) {
                     $data[$key] = $value;
@@ -122,6 +132,13 @@ if (!class_exists(Kernel::class) or (Kernel::MAJOR_VERSION >= 7 or Kernel::MAJOR
             elseif (\array_key_exists('message', $data) && $data['message'] === null) {
                 $object->setMessage(null);
             }
+            if (\array_key_exists('html_message', $data) && $data['html_message'] !== null) {
+                $object->setHtmlMessage($data['html_message']);
+                unset($data['html_message']);
+            }
+            elseif (\array_key_exists('html_message', $data) && $data['html_message'] === null) {
+                $object->setHtmlMessage(null);
+            }
             foreach ($data as $key => $value) {
                 if (preg_match('/.*/', (string) $key)) {
                     $object[$key] = $value;
@@ -137,6 +154,9 @@ if (!class_exists(Kernel::class) or (Kernel::MAJOR_VERSION >= 7 or Kernel::MAJOR
             $data = [];
             $data['subject'] = $object->getSubject();
             $data['message'] = $object->getMessage();
+            if ($object->isInitialized('htmlMessage') && null !== $object->getHtmlMessage()) {
+                $data['html_message'] = $object->getHtmlMessage();
+            }
             foreach ($object as $key => $value) {
                 if (preg_match('/.*/', (string) $key)) {
                     $data[$key] = $value;

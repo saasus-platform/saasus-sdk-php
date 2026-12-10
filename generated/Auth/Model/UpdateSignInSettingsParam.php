@@ -13,6 +13,12 @@ class UpdateSignInSettingsParam extends \ArrayObject
         return array_key_exists($property, $this->initialized);
     }
     /**
+     * PKCE settings for hosted login.
+     *
+     * @var PkceSettings|null
+     */
+    protected $pkceSettings;
+    /**
      * Password Policy
      *
      * @var PasswordPolicy|null
@@ -60,6 +66,28 @@ class UpdateSignInSettingsParam extends \ArrayObject
      * @var RefreshTokenValidity|null
      */
     protected $refreshTokenValidity;
+    /**
+     * PKCE settings for hosted login.
+     *
+     * @return PkceSettings|null
+     */
+    public function getPkceSettings() : ?PkceSettings
+    {
+        return $this->pkceSettings;
+    }
+    /**
+     * PKCE settings for hosted login.
+     *
+     * @param PkceSettings|null $pkceSettings
+     *
+     * @return self
+     */
+    public function setPkceSettings(?PkceSettings $pkceSettings) : self
+    {
+        $this->initialized['pkceSettings'] = true;
+        $this->pkceSettings = $pkceSettings;
+        return $this;
+    }
     /**
      * Password Policy
      *

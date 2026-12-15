@@ -43,6 +43,12 @@ class PricingPlan extends \ArrayObject
      */
     protected $used;
     /**
+     * Configured usage limits. The list is empty when no limits are configured.
+     *
+     * @var list<MeteringUnitLimit>|null
+     */
+    protected $meteringUnitLimits;
+    /**
      * 
      *
      * @var list<array<string, mixed>>|null
@@ -156,6 +162,28 @@ class PricingPlan extends \ArrayObject
     {
         $this->initialized['used'] = true;
         $this->used = $used;
+        return $this;
+    }
+    /**
+     * Configured usage limits. The list is empty when no limits are configured.
+     *
+     * @return list<MeteringUnitLimit>|null
+     */
+    public function getMeteringUnitLimits() : ?array
+    {
+        return $this->meteringUnitLimits;
+    }
+    /**
+     * Configured usage limits. The list is empty when no limits are configured.
+     *
+     * @param list<MeteringUnitLimit>|null $meteringUnitLimits
+     *
+     * @return self
+     */
+    public function setMeteringUnitLimits(?array $meteringUnitLimits) : self
+    {
+        $this->initialized['meteringUnitLimits'] = true;
+        $this->meteringUnitLimits = $meteringUnitLimits;
         return $this;
     }
     /**

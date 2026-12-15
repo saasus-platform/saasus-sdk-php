@@ -146,6 +146,7 @@ class Client extends \AntiPatternInc\Saasus\Sdk\Pricing\Runtime\Client\Client
      *
      * @param null|\stdClass $requestBody 
      * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
+     * @throws \AntiPatternInc\Saasus\Sdk\Pricing\Exception\CreatePricingPlanBadRequestException
      * @throws \AntiPatternInc\Saasus\Sdk\Pricing\Exception\CreatePricingPlanInternalServerErrorException
      *
      * @return null|\AntiPatternInc\Saasus\Sdk\Pricing\Model\PricingPlan|\Psr\Http\Message\ResponseInterface
@@ -187,6 +188,7 @@ class Client extends \AntiPatternInc\Saasus\Sdk\Pricing\Runtime\Client\Client
      * @param string $planId Pricing Plan ID
      * @param null|\stdClass $requestBody 
      * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
+     * @throws \AntiPatternInc\Saasus\Sdk\Pricing\Exception\UpdatePricingPlanBadRequestException
      * @throws \AntiPatternInc\Saasus\Sdk\Pricing\Exception\UpdatePricingPlanInternalServerErrorException
      *
      * @return null|\Psr\Http\Message\ResponseInterface

@@ -48,6 +48,15 @@ Route::middleware(\AntiPatternInc\Saasus\Laravel\Middleware\Auth::class)->group(
 
 ## PHP SDK
 
+API リクエストの `User-Agent` に `SaaSus-SDK-php/<バージョン>` を付与します。
+バージョンは `VERSION` ファイルの値で、`update-version.sh` が
+`src/Api/SdkVersion.php` と同期します。
+
+API のリリースワークフローは、SDK を再生成する前に `sh update-version.sh vX.Y.Z` を
+実行します。手動でリリースする場合も、タグを作成する前に同じコマンドを実行し、
+両ファイルをコミットしてください。CI は `sh update-version.sh --check` で
+両ファイルの一致と、リリースタグとの一致を検証します。
+
 - [Auth](./generated/Auth/README.md)
 
   ユーザ情報、基本情報、認証情報、テナント情報、役割(ロール)情報などに参照・更新に利用します。

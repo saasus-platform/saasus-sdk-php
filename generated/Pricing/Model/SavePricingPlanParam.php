@@ -37,6 +37,12 @@ class SavePricingPlanParam extends \ArrayObject
      */
     protected $menuIds;
     /**
+     * Usage limits independent of billing. On update, omit to preserve, send an empty array to clear, or provide the complete replacement list.
+     *
+     * @var list<MeteringUnitLimit>|null
+     */
+    protected $meteringUnitLimits;
+    /**
      * Pricing plan name
      *
      * @return string|null
@@ -122,6 +128,28 @@ class SavePricingPlanParam extends \ArrayObject
     {
         $this->initialized['menuIds'] = true;
         $this->menuIds = $menuIds;
+        return $this;
+    }
+    /**
+     * Usage limits independent of billing. On update, omit to preserve, send an empty array to clear, or provide the complete replacement list.
+     *
+     * @return list<MeteringUnitLimit>|null
+     */
+    public function getMeteringUnitLimits() : ?array
+    {
+        return $this->meteringUnitLimits;
+    }
+    /**
+     * Usage limits independent of billing. On update, omit to preserve, send an empty array to clear, or provide the complete replacement list.
+     *
+     * @param list<MeteringUnitLimit>|null $meteringUnitLimits
+     *
+     * @return self
+     */
+    public function setMeteringUnitLimits(?array $meteringUnitLimits) : self
+    {
+        $this->initialized['meteringUnitLimits'] = true;
+        $this->meteringUnitLimits = $meteringUnitLimits;
         return $this;
     }
 }

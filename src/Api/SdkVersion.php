@@ -7,5 +7,5 @@ namespace AntiPatternInc\Saasus\Api;
 /** @internal */
 final class SdkVersion
 {
-    public const VERSION = '1.13.18';
+    public const VERSION = '1.13.22';
 }
